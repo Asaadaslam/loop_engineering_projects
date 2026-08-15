@@ -1,0 +1,85 @@
+# ─── The SLC trait ────────────────────────────────────────────────────────────
+# A conformance/performance harness for the SLC CLI itself. Deliberately kept out
+# of this repository: it is about improving SLC, not about the Security Watcher,
+# and it shares no code with the project.
+slc-trait/
+
+# ─── Agent runtime artefacts ──────────────────────────────────────────────────
+# State, reports and progress logs are per-machine observations of real processes.
+# They are outputs, and they describe the operator's own system.
+watcher-data/
+*/watcher-data/
+state.json
+state.corrupt.*.json
+reports/
+!spec/**/reports/
+
+# ─── Secrets ──────────────────────────────────────────────────────────────────
+# api-key.md is a real credential dropped in the repo root. It must never be
+# committed. Prefer the GROQ_API_KEY environment variable and delete the file —
+# see SETUP_ACTIONS_REQUIRED.md step 3.
+api-key.md
+api_key.md
+*api-key*
+*apikey*
+.slc_secrets
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+
+# ─── SLC working files ────────────────────────────────────────────────────────
+# .slc/config.json holds the provider key; the run/ folder is scratch space.
+.slc/config.json
+.slc/run/
+.slc/rulebook/
+
+# ─── Python ───────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# ─── Virtual environments ─────────────────────────────────────────────────────
+.venv/
+venv/
+ENV/
+env/
+
+# ─── Testing ──────────────────────────────────────────────────────────────────
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+coverage.xml
+*.cover
+.hypothesis/
+
+# ─── Editors and OS ───────────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
